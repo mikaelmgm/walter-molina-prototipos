@@ -36,7 +36,7 @@
   outline-offset: 5px;
   background: #2a1d15;
 }
-.vc__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.vc__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .vc__name { font: 300 clamp(2.3rem, 4.4vw, 3.3rem)/1 var(--serif); letter-spacing: -.02em; }
 .vc__name em { color: var(--accent); font-weight: 300; }
 .vc__role { font: 600 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }

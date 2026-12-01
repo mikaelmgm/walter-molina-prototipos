@@ -504,21 +504,38 @@
       set((ev.clientX - r.left) / r.width * 100);
     }
     function canDrag() { return mode === 'comparar' || mode === 'revelar'; }
-    el.addEventListener('pointerdown', function (ev) {
-      moved = 0;
-      if (!canDrag()) return;
+    // con el dedo: la barra sólo se mueve si la imagen está en el centro de la pantalla y el gesto es de lado;
+    // si el dedo va para arriba o abajo, la página se desplaza normalmente y la barra no se toca
+    var pend = null;
+    function centered() {
+      var r = el.getBoundingClientRect(), h = window.innerHeight;
+      return Math.abs((r.top + r.bottom) / 2 - h / 2) < h * .22;
+    }
+    function startDrag(ev) {
       dragging = true; el.classList.add('is-drag');
       try { el.setPointerCapture(ev.pointerId); } catch (e) { /* */ }
       if (mode === 'comparar') fromEvent(ev);
+    }
+    el.addEventListener('pointerdown', function (ev) {
+      moved = 0; pend = null;
+      if (!canDrag()) return;
+      if (ev.pointerType === 'mouse') { startDrag(ev); return; }
+      if (centered()) pend = { x: ev.clientX, y: ev.clientY, id: ev.pointerId };
     });
     el.addEventListener('pointermove', function (ev) {
+      if (pend && !dragging && ev.pointerId === pend.id) {
+        var dx = Math.abs(ev.clientX - pend.x), dy = Math.abs(ev.clientY - pend.y);
+        if (dy > 8 && dy >= dx) { pend = null; return; }
+        if (dx > 8 && dx > dy * 1.3) { pend = null; startDrag(ev); }
+        return;
+      }
       if (!dragging) return;
       moved += Math.abs(ev.movementX || 0);
       fromEvent(ev);
       if (!touched && moved > 6) { touched = true; labels(); }
     });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) {
-      el.addEventListener(n, function () { dragging = false; el.classList.remove('is-drag'); });
+      el.addEventListener(n, function () { dragging = false; pend = null; el.classList.remove('is-drag'); });
     });
     function toggle() {
       if (mode !== 'tocar') return;

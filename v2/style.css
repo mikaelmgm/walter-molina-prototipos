@@ -718,6 +718,7 @@ html.reduce-motion .guides { transition: none; }
 .sess__count .num small { font-size: 18px; color: var(--muted); }
 
 .items { grid-area: items; margin-top: clamp(28px, 4vh, 44px); border-top: 1px solid var(--line); }
+.item__ph { display: none; } /* foto propia de cada paso: sólo en el celular */
 .item {
   position: relative;
   display: grid;
@@ -872,7 +873,7 @@ html:not([data-bamode="comparar"]) .res__head .hint { display: none; }
 }
 .ba__tag--b { left: 12px; }
 .ba__tag--a { right: 12px; }
-[data-ba] .ba__handle { background: rgba(255, 250, 242, .95); z-index: 3; touch-action: none; }
+[data-ba] .ba__handle { background: rgba(255, 250, 242, .95); z-index: 3; touch-action: pan-y; }
 [data-ba] .ba__handle::after {
   width: 42px;
   height: 42px;
@@ -1190,6 +1191,16 @@ html[data-vfmt="b"] .ivid--bottom { grid-template-columns: minmax(0, 1fr) minmax
   .metas li + li { padding-left: 12px; }
 
   .sess__grid { grid-template-columns: 1fr; grid-template-areas: "head" "media" "items"; grid-template-rows: none; }
+  /* celular: sin cuadro sticky; cada paso con su foto grande arriba del texto */
+  .sess .sess__media { display: none; }
+  .sess .items { margin-top: 28px; }
+  .sess .item, .sess .item + .item { min-height: 0; padding: 0 0 36px; border: 0; }
+  .sess .item::after { display: none; }
+  .item__ph { display: block; grid-column: 1 / -1; position: relative; aspect-ratio: 4 / 5; margin-bottom: 18px; overflow: hidden; background: var(--bg3); }
+  .item__ph::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255, 246, 236, .45); pointer-events: none; }
+  .item__ph > img, .item__ph > .shot, .item__ph .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+  .item__ph .shot img { object-position: 50% 50%; }
+  .sess .item .item__n { color: var(--accent); opacity: 1; }
   .sess__media {
     position: sticky;
     top: var(--top);

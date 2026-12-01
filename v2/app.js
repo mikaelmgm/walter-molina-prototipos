@@ -61,6 +61,20 @@
     var curEl = sess.querySelector('.sess__cur');
     var nowEl = sess.querySelector('.sess__now');   // título del paso activo (franja sticky del celular)
     var active = -1;
+    // en el celular cada paso lleva su propia foto (copia de la del cuadro sticky), arriba del texto
+    var phs = items.map(function (it, i) {
+      if (!shots[i]) return null;
+      var ph = document.createElement('div');
+      ph.className = 'item__ph';
+      ph.setAttribute('aria-hidden', 'true');
+      var c = shots[i].cloneNode(true);
+      c.classList.remove('is-on');
+      [].forEach.call(c.querySelectorAll('img'), function (im) { im.loading = 'lazy'; });
+      if (c.tagName === 'IMG') c.loading = 'lazy';
+      ph.appendChild(c);
+      it.insertBefore(ph, it.firstChild);
+      return c;
+    });
     var showNow = function () {
       var h = items[Math.max(0, active)] && items[Math.max(0, active)].querySelector('h3');
       if (nowEl && h) nowEl.textContent = h.textContent;
@@ -69,6 +83,10 @@
       var mid = window.innerHeight * (window.innerWidth <= 860 ? 0.7 : 0.56);
       var idx = 0;
       items.forEach(function (it, i) { if (it.getBoundingClientRect().top < mid) idx = i; });
+      // fotos del celular: las líneas del rostro se dibujan cuando la foto llega a la pantalla (y quedan)
+      phs.forEach(function (c) {
+        if (c && !c.classList.contains('is-on') && c.getBoundingClientRect().top < window.innerHeight * .8) c.classList.add('is-on');
+      });
       if (idx === active) return;
       active = idx;
       items.forEach(function (it, i) { it.classList.toggle('is-active', i === idx); });

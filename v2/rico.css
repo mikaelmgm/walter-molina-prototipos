@@ -139,19 +139,35 @@ body.pg-rico {
 /* --------------------------------------------------------- quién enseña */
 .rc-walter { padding: clamp(72px, 10vw, 136px) 0; background: var(--bg2); border-block: 1px solid var(--line2); overflow: hidden; }
 .rc-walter__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
-.rc-walter__pics { position: relative; padding: 0 18% 14% 0; }
-.rc-walter__a { width: 100%; aspect-ratio: 1070 / 1120; object-fit: cover; border-radius: 22px; }
-.rc-walter__b { position: absolute; right: 0; bottom: 0; width: 44%; margin: 0; padding: 8px 8px 0; border-radius: 18px; background: var(--bg2); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); rotate: 3deg; transition: rotate .6s var(--ease); }
-.rc-walter__pics:hover .rc-walter__b { rotate: 0deg; }
-.rc-walter__b img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 40%; border-radius: 12px; }
-.rc-walter__b figcaption { padding: 10px 4px 12px; font: 700 10px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-align: center; color: var(--gold); }
 .rc-count { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; font: 800 clamp(3.4rem, 7vw, 6.4rem)/.9 var(--display); letter-spacing: -.04em; color: var(--gold); font-variant-numeric: tabular-nums; }
 .rc-count small { font-size: .32em; letter-spacing: 0; color: var(--ink2); }
 .rc-count__l { margin-top: 10px; max-width: 30ch; font-size: 15px; color: var(--ink2); }
-.rc-walter__name { margin-top: clamp(28px, 4vh, 40px); font: 800 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
-.rc-walter__p { margin-top: 10px; max-width: 44ch; color: var(--ink2); }
-.rc-walter__q { margin-top: 22px; padding-left: 20px; border-left: 2px solid var(--gold); }
-.rc-walter__q p { font: italic 300 clamp(1.2rem, 1.7vw, 1.5rem)/1.4 var(--serif); }
+.rc-walter__name { margin-top: 14px; font: 800 clamp(2.2rem, 4.4vw, 3.6rem)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.rc-walter__role { margin-top: 10px; font: 700 12px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.rc-walter__p { margin-top: 22px; max-width: 40ch; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.55; color: var(--ink2); }
+.rc-walter .rc-count { margin-top: clamp(30px, 4.5vh, 44px); }
+.rc-walter__pic {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line2);
+  background: radial-gradient(70% 60% at 50% 42%, rgba(232, 194, 127, .2), rgba(232, 194, 127, .04) 72%), #1c2024;
+}
+/* recorte sin fondo, con la cara al centro: el brazo cortado a la izquierda se funde con el fondo */
+.rc-walter__pic img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 88%;
+  height: auto;
+  translate: -38% 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%);
+}
 
 /* --------------------------------------------------------------- bonus */
 .rc-bonus { padding: clamp(72px, 10vw, 136px) 0; }
@@ -160,22 +176,6 @@ body.pg-rico {
 .rc-book img { display: block; width: 100%; border-radius: 4px 12px 12px 4px; box-shadow: -10px 0 0 -4px #0d0f11 inset, 0 50px 80px -36px rgba(0, 0, 0, .95), 18px 18px 0 -2px #23282d; transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 4deg)); transition: transform .5s var(--ease); }
 .rc-book__ribbon { position: absolute; z-index: 1; top: 22px; left: -14px; padding: 9px 14px; background: var(--gold); color: #15181b; font: 800 10.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .7); }
 .rc-plus { margin-top: 22px; display: inline-flex; padding: 12px 18px; border-radius: 999px; background: rgba(232, 194, 127, .1); color: var(--gold); font: 700 13px/1.3 var(--sans); }
-
-/* ---------------------------------------------------------------- quiz */
-.rc-quiz { padding: clamp(64px, 9vw, 120px) 0; background: var(--bg2); border-block: 1px solid var(--line2); }
-.rc-quiz__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.rc-quiz__box { padding: clamp(20px, 2.6vw, 34px); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
-.rc-q { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line2); }
-.rc-q:first-child { padding-top: 0; }
-.rc-q p { font: 600 clamp(1rem, 1.3vw, 1.15rem)/1.35 var(--display); }
-.rc-q__btns { flex: none; display: flex; padding: 4px; border-radius: 999px; background: var(--bg3); }
-.rc-q__btns button { min-width: 64px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink2); font: 700 13px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s; }
-.rc-q__btns button[aria-pressed="true"] { background: var(--gold); color: #15181b; }
-.rc-q__btns button[aria-pressed="true"][data-a="0"] { background: var(--ink2); }
-.rc-quiz__res { min-height: 96px; display: grid; align-items: center; padding-top: 20px; }
-.rc-res { display: grid; justify-items: start; gap: 14px; font-size: 15.5px; line-height: 1.55; color: var(--ink2); animation: rc-in .4s var(--ease); }
-.rc-res[hidden] { display: none; }
-.rc-res b { color: var(--gold); font-weight: 800; }
 
 /* --------------------------------------------------------------- oferta */
 .rc-offer { padding: clamp(72px, 10vw, 136px) 0; }
@@ -239,10 +239,10 @@ html.pay-open .rc-sticky { translate: 0 110%; }
 
 /* ---------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
-  .rc-walter__grid, .rc-bonus__grid, .rc-quiz__grid { grid-template-columns: 1fr; }
+  .rc-walter__grid, .rc-bonus__grid { grid-template-columns: 1fr; }
+  .rc-walter__pic { width: min(100%, 520px); justify-self: center; }
   .rc-tabs { grid-template-columns: 1fr; }
   .rc-tabs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rc-walter__pics { max-width: 520px; }
 }
 @media (max-width: 860px) {
   .rc-hero__grid { grid-template-columns: 1fr; }
@@ -255,19 +255,13 @@ html.pay-open .rc-sticky { translate: 0 110%; }
   .rc-tabs__list { grid-template-columns: 1fr; }
   .rc-tabs__list button { min-height: 60px; }
   .rc-tabs__panels { min-height: 300px; }
-  .rc-q { flex-direction: column; align-items: flex-start; gap: 10px; }
   .rc-hero__cta .rc-btn, .rc-offer .rc-btn, .rc-last .rc-btn { width: 100%; }
   .rc-guar { flex-direction: column; text-align: center; }
 }
 
 /* las imágenes llevan width/height en el HTML: la altura sale de la proporción */
-.rc-walter__a, .rc-walter__b img, .rc-book img { height: auto; }
-.rc-walter__a { object-position: 50% 30%; }
+.rc-book img { height: auto; }
 @media (max-width: 560px) {
   .rc-sticky p { display: none; }
   .rc-sticky .rc-btn { width: 100%; }
 }
-
-/* quién enseña: troféu à esquerda, Walter (que olha para a esquerda) à direita, colado ao texto */
-.rc-walter__pics { padding: 0 0 14% 18%; }
-.rc-walter__b { right: auto; left: 0; rotate: -3deg; }

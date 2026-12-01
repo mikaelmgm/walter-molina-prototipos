@@ -186,31 +186,6 @@
     box.addEventListener('pointerleave', function () { img.style.removeProperty('--ry'); img.style.removeProperty('--rx'); });
   });
 
-  // ¿es para vos?
-  var quiz = document.querySelector('[data-quiz]');
-  if (quiz) {
-    var ans = {};
-    var qres = function () {
-      var r = 'wait';
-      if (ans.cut === '0') r = 'cut';
-      else if (ans.work === '0') r = 'work';
-      else if (ans.more === '0') r = 'more';
-      else if (ans.cut && ans.work && ans.more) r = 'yes';
-      [].forEach.call(quiz.querySelectorAll('[data-res]'), function (el) { el.hidden = el.getAttribute('data-res') !== r; });
-    };
-    [].forEach.call(quiz.querySelectorAll('[data-q]'), function (q) {
-      var bs = [].slice.call(q.querySelectorAll('button'));
-      bs.forEach(function (b) {
-        b.setAttribute('aria-pressed', 'false');
-        b.addEventListener('click', function () {
-          bs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-          ans[q.getAttribute('data-q')] = b.getAttribute('data-a');
-          qres();
-        });
-      });
-    });
-  }
-
   // barra de compra: aparece después del hero y se esconde cuando ya hay un botón de compra a la vista
   var sticky = document.querySelector('[data-sticky]');
   if (sticky) {

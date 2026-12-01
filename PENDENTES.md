@@ -18,3 +18,12 @@ Fotos e materiais que ainda faltam. Quando chegar cada um, é só trocar o arqui
 ## Qualidade das fotos
 
 - [ ] Versão maior da foto do Walter com o desenho (tópico 01): as que chegaram têm ~270×500 px e ficam um pouco suaves em tela grande.
+
+## Barbero Rico (curso) — confirmar com o Walter
+
+- [ ] Certificado de conclusão e "materiais de apoio para cada etapa": estão no texto que ele mandou; confirmar que o curso na Hotmart tem.
+- [ ] "Aulas gravadas dentro da barbearia, com clientes de verdade": idem.
+- [ ] Garantia de 7 dias (padrão da Hotmart): confirmar.
+- [ ] Quantidade de aulas / duração total (hoje a página não diz).
+- [ ] Depoimentos de barbeiros que aplicaram o método (prints de WhatsApp), quando houver.
+- [ ] O manual (bônus) está só em espanhol; na versão em português a página avisa isso.

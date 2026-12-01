@@ -183,9 +183,10 @@
 
   /* ============================================================ video player */
   var SUBS = {};
-  function loadSubs(lang) {
-    if (SUBS[lang]) return SUBS[lang];
-    SUBS[lang] = fetch(ASSETS + 'subs/walter.' + lang + '.vtt').then(function (r) { return r.text(); }).then(function (txt) {
+  function loadSubs(lang, name) {
+    var key = (name || 'walter') + '.' + lang;
+    if (SUBS[key]) return SUBS[key];
+    SUBS[key] = fetch(ASSETS + 'subs/' + key + '.vtt').then(function (r) { return r.text(); }).then(function (txt) {
       var cues = [];
       txt.replace(/\r/g, '').split('\n\n').forEach(function (block) {
         var lines = block.split('\n').filter(Boolean);
@@ -199,7 +200,7 @@
       });
       return cues;
     }).catch(function () { return []; });
-    return SUBS[lang];
+    return SUBS[key];
   }
 
   var player = null;
@@ -233,13 +234,18 @@
     var clickStart = slot.getAttribute('data-wm-start') === 'click';
     var started = !clickStart;
     var V = ASSETS + 'video/';
+    // data-wm-video="rico": otro video (assets/video/rico.mp4 + rico.jpg) con sus subtítulos (subs/rico.<idioma>.vtt);
+    // data-wm-len="1:16" pisa la duración que muestra el botón de sonido
+    var own = slot.getAttribute('data-wm-video');
+    var ownLen = slot.getAttribute('data-wm-len');
     var fig = document.createElement('figure');
     fig.className = 'wmp wmp--' + fmt;
     var stage = document.createElement('div');
     stage.className = 'wmp__stage';
     var mainScreen = document.createElement('div');
     mainScreen.className = 'wmp__screen wmp__screen--main';
-    var main = videoEl(V + (fmt === 'c' ? 'intercalado.mp4' : 'apresentacao.mp4'), V + (fmt === 'c' ? 'intercalado.jpg' : 'apresentacao.jpg'));
+    var base = own || (fmt === 'c' ? 'intercalado' : 'apresentacao');
+    var main = videoEl(V + base + '.mp4', V + base + '.jpg');
     main.loop = true;
     mainScreen.appendChild(main);
     var cap = document.createElement('div');
@@ -316,7 +322,7 @@
 
     function labels() {
       btn.querySelector('.wmp__lbl').textContent = listening ? t('video_mute') : t('video_sound');
-      btn.querySelector('.wmp__len').textContent = listening ? '' : t('video_len');
+      btn.querySelector('.wmp__len').textContent = listening ? '' : (ownLen || t('video_len'));
       btn.setAttribute('aria-pressed', listening ? 'true' : 'false');
       fig.classList.toggle('is-listening', listening);
       [].forEach.call(fig.querySelectorAll('.wmp__tag'), function (el) { el.textContent = t('video_results'); });
@@ -325,7 +331,7 @@
         startBtn.setAttribute('aria-label', t('video_start'));
       }
     }
-    function setCues() { loadSubs(FX.lang()).then(function (c) { cues = c; tick(); }); }
+    function setCues() { loadSubs(FX.lang(), own).then(function (c) { cues = c; tick(); }); }
     function tick() {
       var now = main.currentTime || 0;
       var c = null;

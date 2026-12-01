@@ -51,6 +51,11 @@
       pt: 'Olá Walter, quero ser avisado quando abrir o curso Barbeiro Visagista.',
       en: "Hi Walter, please let me know when the Visagist Barber course opens."
     },
+    rico: {
+      es: 'Hola Walter, tengo una pregunta sobre el curso Barbero Rico.',
+      pt: 'Olá Walter, tenho uma dúvida sobre o curso Barbero Rico.',
+      en: 'Hi Walter, I have a question about the Barbero Rico course.'
+    },
     soporte: {
       es: 'Hola Walter, tengo una consulta.',
       pt: 'Olá Walter, tenho uma dúvida.',

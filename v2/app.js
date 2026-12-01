@@ -79,6 +79,82 @@
     document.addEventListener('langchange', showNow);
   }
 
+  /* ------------------------------------------------ barbero rico: la cuenta
+     La cuenta del Manual de Ventas con los mismos clientes: hoy (ticket medio), + un adicional por cliente
+     (20/56 del ticket), + un segundo adicional para 4 de cada 10, + productos para 35 de cada 100 (80/56).
+     Suma exactamente el doble. Los números van en la moneda de quien la usa, sin símbolo. */
+  var calc = document.querySelector('.calc');
+  if (calc) {
+    var inC = calc.querySelector('[data-calc="clients"]');
+    var inT = calc.querySelector('[data-calc="ticket"]');
+    var outs = {};
+    [].forEach.call(document.querySelectorAll('[data-calc-out]'), function (el) { outs[el.getAttribute('data-calc-out')] = el; });
+    var bars = {};
+    [].forEach.call(document.querySelectorAll('[data-calc-bar]'), function (el) { bars[el.getAttribute('data-calc-bar')] = el; });
+    var fmt = function (n) {
+      return Math.round(n).toLocaleString(FX.lang() === 'pt' ? 'pt-BR' : 'es-AR');
+    };
+    var run = function () {
+      var c = Math.max(1, +inC.value || 0);
+      var tk = Math.max(0, +inT.value || 0);
+      var base = c * tk;
+      var s = { s1: base, s2: base * 76 / 56, s3: base * 84 / 56, s4: base * 2 };
+      Object.keys(s).forEach(function (k) {
+        if (outs[k]) outs[k].textContent = fmt(s[k]);
+        if (bars[k]) bars[k].style.setProperty('--p', (s[k] / s.s4).toFixed(4));
+      });
+      if (outs.clients) outs.clients.textContent = fmt(c);
+      if (outs.year) outs.year.textContent = fmt(base * 12);
+    };
+    inC.addEventListener('input', run);
+    inT.addEventListener('input', run);
+    document.addEventListener('langchange', run);
+    run();
+  }
+
+  /* ------------------------------------------------ barbero rico: Hotmart
+     <a data-hotmart href="https://pay.hotmart.com/...&checkoutMode=2">: en la computadora el pago de Hotmart se abre
+     en una ventana encima de la página (lo mismo que hace el botón oficial, sin su jQuery y sin que borre los
+     botones si su verificación falla); en el celular, o con Ctrl/⌘-clic, el enlace va directo al pago. */
+  if (document.querySelector('a[data-hotmart]')) {
+    var pay = null, payFrame = null, payLast = null;
+    var closePay = function () {
+      if (!pay || pay.hidden) return;
+      pay.hidden = true;
+      payFrame.src = 'about:blank';
+      root.classList.remove('pay-open');
+      if (payLast) payLast.focus();
+    };
+    var openPay = function (url, from) {
+      if (!pay) {
+        pay = document.createElement('div');
+        pay.className = 'pay';
+        pay.setAttribute('role', 'dialog');
+        pay.setAttribute('aria-modal', 'true');
+        pay.setAttribute('aria-label', 'Hotmart');
+        pay.innerHTML = '<div class="pay__bg" data-pay-close></div><div class="pay__box">' +
+          '<button type="button" class="pay__x" data-pay-close aria-label="×">×</button>' +
+          '<iframe class="pay__f" title="Hotmart" allow="payment"></iframe></div>';
+        document.body.appendChild(pay);
+        payFrame = pay.querySelector('iframe');
+        pay.addEventListener('click', function (ev) { if (ev.target.closest('[data-pay-close]')) closePay(); });
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closePay(); });
+      }
+      payLast = from;
+      payFrame.src = url;
+      pay.hidden = false;
+      root.classList.add('pay-open');
+      pay.querySelector('.pay__x').focus();
+    };
+    var small = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[data-hotmart]');
+      if (!a || small.matches || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault();
+      openPay(a.href, a);
+    });
+  }
+
   /* resultados: los antes/después van uno debajo del otro (sin fila horizontal);
      el tirador de cada uno lo maneja wm.js */
 })();

@@ -23,8 +23,10 @@ Rodar localmente: `node tools/serve.js` e abrir http://localhost:4173/.
 
 ## Site publicado (waltermolina.pro)
 
-O site no ar é **só a consultoria da v2**, em espanhol e português, sem o probador de versões.
-Ele é gerado a partir de `v2/consultoria.html` (+ `v2/style.css`, `v2/textos.js`, `v2/app.js` e `assets/`):
+O site no ar tem 3 páginas da v2, em espanhol e (embaixo de `/br`) em português, sem o probador de versões:
+`/` (início: o curso Barbero Rico em destaque e a consultoria), `/barbero-rico/` (venda do curso, pagamento pela
+Hotmart) e `/consultoria/`. Ele é gerado a partir de `v2/index.html`, `v2/barbero-rico.html` e `v2/consultoria.html`
+(+ `v2/style.css`, `v2/textos.js`, `v2/app.js` e `assets/`):
 
 ```
 node tools/build-site.mjs dist

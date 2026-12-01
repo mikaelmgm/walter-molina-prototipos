@@ -1,16 +1,19 @@
 /*
- * Arma el sitio publicado (waltermolina.pro) a partir de v2/consultoria.html.
+ * Arma el sitio publicado (waltermolina.pro) a partir de las páginas de la v2.
  *
  *   node tools/build-site.mjs <carpeta-de-salida>
  *
- * - La consultoría de la v2 pasa a ser la página principal (index.html).
- * - Sin probador de versiones (<html data-final>), sin v1/v3, sin la página de entrada.
- * - Español y portugués (lo define data-langs en v2/consultoria.html).
- * - br/index.html: la misma página empezando en portugués (waltermolina.pro/br).
- * - Cualquier dirección vieja (/v2/consultoria.html, /v1/, ...) redirige a la principal.
+ * Páginas (cada una en español y, debajo de /br, empezando en portugués):
+ *   /                 v2/index.html          inicio: el curso Barbero Rico primero, después la consultoría
+ *   /barbero-rico/    v2/barbero-rico.html   página de venta del curso (pago por Hotmart)
+ *   /consultoria/     v2/consultoria.html    consultoría de visagismo
+ *   /br/, /br/barbero-rico/, /br/consultoria/
  *
- * Para cambiar el sitio, editá v2/consultoria.html, v2/style.css, v2/textos.js, v2/app.js
- * o assets/, y volvé a correr este script.
+ * - Sin probador de versiones (<html data-final>), sin v1/v3.
+ * - Rutas absolutas (/assets/..., /v2/...), así cada página funciona en cualquier carpeta.
+ * - Las direcciones viejas (/v2/consultoria.html, /v1/, ...) redirigen.
+ *
+ * Para cambiar el sitio, editá v2/*.html, v2/style.css, v2/textos.js, v2/app.js o assets/, y volvé a correr este script.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,55 +29,80 @@ if (holdsRepo || (inRepo && path.relative(ROOT, OUT).split(path.sep)[0] !== 'dis
   console.error('La salida tiene que ser dist/ o una carpeta fuera del repo.'); process.exit(1);
 }
 
-let html = fs.readFileSync(path.join(ROOT, 'v2/consultoria.html'), 'utf8');
-function swap(from, to, all = false) {
-  if (!html.includes(from)) throw new Error('No encontré en v2/consultoria.html: ' + from);
-  html = all ? html.split(from).join(to) : html.replace(from, to);
-}
-
-swap('<html ', '<html data-final ');
-swap('../assets/', 'assets/', true);
-swap('href="style.css"', 'href="v2/style.css"');
-swap('src="textos.js"', 'src="v2/textos.js"');
-swap('src="app.js"', 'src="v2/app.js"');
-// ya no hay página de inicio: el logo vuelve arriba y el link "Inicio" del pie se va
-swap('class="logo" href="index.html"', 'class="logo" href="#main"', true);
-html = html.replace(/\s*<a href="index\.html" data-i18n="nav_home">[^<]*<\/a>/, '');
-if (/href="(index|consultoria)\.html"|\.\.\//.test(html)) throw new Error('Quedó un link a otra página de los prototipos.');
-
-// waltermolina.pro/br: la misma página, pero empieza en portugués.
-// Título y descripción ya en portugués en el HTML (las vistas previas de WhatsApp no ejecutan JS).
 const SITE = 'https://waltermolina.pro';
-const alt = '<link rel="alternate" hreflang="es" href="' + SITE + '/">\n' +
-  '<link rel="alternate" hreflang="pt-BR" href="' + SITE + '/br/">\n' +
-  '<link rel="alternate" hreflang="x-default" href="' + SITE + '/">\n';
-let br = html;
-function swapBr(from, to, all = false) {
-  if (!br.includes(from)) throw new Error('No encontré (br): ' + from);
-  br = all ? br.split(from).join(to) : br.replace(from, to);
+const PAGES = [
+  {
+    src: 'index.html', dir: '',
+    pt: { title: 'Walter Molina · Barbeiro e consultor visagista',
+      desc: 'Walter Molina — barbeiro e consultor visagista. Barbero Rico, o curso para barbeiros que querem dobrar o faturamento com os mesmos clientes, e a consultoria de visagismo online.' }
+  },
+  {
+    src: 'barbero-rico.html', dir: 'barbero-rico',
+    pt: { title: 'Barbero Rico · Walter Molina',
+      desc: 'Barbero Rico, o curso online de Walter Molina: dobre o seu faturamento com os mesmos clientes. Em que momento oferecer cada serviço adicional, com quais palavras, e como vender produtos sem parecer vendedor.' }
+  },
+  {
+    src: 'consultoria.html', dir: 'consultoria',
+    pt: { title: 'Consultoria de visagismo · Walter Molina',
+      desc: 'Consultoria de visagismo online 1 a 1 com Walter Molina: videoconferência online, projeto estratégico de imagem e um guia personalizado para melhorar a sua imagem.' }
+  }
+];
+
+function url(prefix, dir) { return SITE + prefix + '/' + (dir ? dir + '/' : ''); }
+
+function build(page, lang) {
+  let html = fs.readFileSync(path.join(ROOT, 'v2', page.src), 'utf8');
+  const swap = (from, to, all = false) => {
+    if (!html.includes(from)) throw new Error('No encontré en v2/' + page.src + ': ' + from);
+    html = all ? html.split(from).join(to) : html.replace(from, to);
+  };
+  const pre = lang === 'pt' ? '/br' : '';
+
+  swap('<html ', '<html data-final ');
+  swap('"../assets/', '"/assets/', true);
+  swap('href="style.css"', 'href="/v2/style.css"');
+  swap('src="textos.js"', 'src="/v2/textos.js"');
+  swap('src="app.js"', 'src="/v2/app.js"');
+  // links entre páginas, siempre dentro del mismo idioma
+  html = html.split('href="index.html"').join('href="' + pre + '/"');
+  html = html.split('href="barbero-rico.html"').join('href="' + pre + '/barbero-rico/"');
+  html = html.split('href="consultoria.html"').join('href="' + pre + '/consultoria/"');
+  if (/href="[a-z-]+\.html|\.\.\//.test(html)) throw new Error('Quedó un link relativo en ' + page.src);
+
+  if (lang === 'pt') {
+    swap('<html data-final lang="es"', '<html data-final lang="pt-BR" data-lang-start="pt"');
+    html = html.replace(/<title([^>]*)>[^<]*<\/title>/, '<title$1>' + page.pt.title + '</title>');
+    html = html.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="' + page.pt.desc + '">');
+  }
+  const alt = '<link rel="canonical" href="' + url(pre, page.dir) + '">\n' +
+    '<link rel="alternate" hreflang="es" href="' + url('', page.dir) + '">\n' +
+    '<link rel="alternate" hreflang="pt-BR" href="' + url('/br', page.dir) + '">\n' +
+    '<link rel="alternate" hreflang="x-default" href="' + url('', page.dir) + '">\n';
+  html = html.replace('</head>', alt + '</head>');
+  return html;
 }
-swapBr('<html data-final lang="es"', '<html data-final lang="pt-BR" data-lang-start="pt"');
-swapBr('src="assets/', 'src="../assets/', true);
-swapBr('href="assets/', 'href="../assets/', true);
-swapBr('src="v2/', 'src="../v2/', true);
-swapBr('href="v2/', 'href="../v2/', true);
-br = br.replace(/<title([^>]*)>[^<]*<\/title>/, '<title$1>Consultoria de visagismo · Walter Molina</title>');
-br = br.replace(/<meta name="description" content="[^"]*">/,
-  '<meta name="description" content="Consultoria de visagismo online 1 a 1 com Walter Molina: videoconferência online, projeto estratégico de imagem e um guia personalizado para melhorar a sua imagem.">');
-br = br.replace('</head>', '<link rel="canonical" href="' + SITE + '/br/">\n' + alt + '</head>');
-if (/(src|href)="(assets|v2)\//.test(br)) throw new Error('Quedó una ruta sin ../ en /br');
-html = html.replace('</head>', '<link rel="canonical" href="' + SITE + '/">\n' + alt + '</head>');
 
 fs.rmSync(OUT, { recursive: true, force: true });
+for (const page of PAGES) {
+  for (const lang of ['es', 'pt']) {
+    const dir = path.join(OUT, lang === 'pt' ? 'br' : '', page.dir);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), build(page, lang));
+  }
+}
 fs.mkdirSync(path.join(OUT, 'v2'), { recursive: true });
-fs.mkdirSync(path.join(OUT, 'br'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'index.html'), html);
-fs.writeFileSync(path.join(OUT, 'br', 'index.html'), br);
 for (const f of ['style.css', 'textos.js', 'app.js']) fs.copyFileSync(path.join(ROOT, 'v2', f), path.join(OUT, 'v2', f));
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
-// Netlify: lo que no existe va a la principal (los archivos que sí existen no se tocan)
-// (las direcciones viejas de los prototipos; lo que existe, como v2/style.css, no se toca)
-const OLD = ['/v1/*', '/v2/*', '/v3/*', '/atelier/*', '/blueprint/*', '/impacto/*', '/anteriores.html'];
-fs.writeFileSync(path.join(OUT, '_redirects'), OLD.map((p) => p + '  /  301').join('\n') + '\n');
+
+// Netlify: las direcciones viejas de los prototipos (los archivos que existen, como v2/style.css, no se tocan)
+const REDIRECTS = [
+  ['/v2/consultoria.html', '/consultoria/'],
+  ['/v2/barbero-rico.html', '/barbero-rico/'],
+  ['/curso', '/barbero-rico/'],
+  ['/curso/', '/barbero-rico/'],
+  ['/v1/*', '/'], ['/v2/*', '/'], ['/v3/*', '/'],
+  ['/atelier/*', '/'], ['/blueprint/*', '/'], ['/impacto/*', '/'], ['/anteriores.html', '/']
+];
+fs.writeFileSync(path.join(OUT, '_redirects'), REDIRECTS.map(([a, b]) => a + '  ' + b + '  301').join('\n') + '\n');
 
 console.log('Sitio listo en ' + OUT);

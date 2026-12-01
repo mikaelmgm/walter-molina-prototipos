@@ -292,3 +292,7 @@ html.pay-open .rc-sticky { translate: 0 110%; }
   .rc-sticky p { display: none; }
   .rc-sticky .rc-btn { width: 100%; }
 }
+
+/* quién enseña: troféu à esquerda, Walter (que olha para a esquerda) à direita, colado ao texto */
+.rc-walter__pics { padding: 0 0 14% 18%; }
+.rc-walter__b { right: auto; left: 0; rotate: -3deg; }

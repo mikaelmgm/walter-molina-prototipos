@@ -100,33 +100,8 @@ body.pg-rico {
 .rc-pain__lines span { color: rgba(239, 235, 228, .16); transition: color .6s var(--ease); }
 .rc-pain__lines span.is-lit { color: var(--ink); }
 .rc-pain__lines span:last-child.is-lit { color: var(--gold); }
-.rc-pain__turn { max-width: 30ch; margin: clamp(32px, 5vh, 52px) auto 0; font: 300 clamp(1.2rem, 2vw, 1.7rem)/1.4 var(--display); color: var(--ink2); }
+.rc-pain__turn { max-width: 40ch; text-wrap: balance; margin: clamp(32px, 5vh, 52px) auto 0; font: 300 clamp(1.2rem, 2vw, 1.7rem)/1.4 var(--display); color: var(--ink2); }
 .rc-pain__turn b { font-weight: 700; color: var(--ink); }
-
-/* ------------------------------------------------------------ calculadora */
-.rc-calc { padding: clamp(64px, 9vw, 120px) 0; background: var(--bg2); border-block: 1px solid var(--line2); }
-.rc-calc__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
-.rc-calc__in { display: grid; gap: 26px; margin-top: clamp(28px, 4vh, 40px); }
-.rc-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; }
-.rc-field__l { font: 600 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rc-field__v { font: 800 1.6rem/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
-.rc-field input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 36px; margin: 0; background: transparent; cursor: pointer; }
-.rc-field input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gold) var(--fill, 30%), var(--bg3) var(--fill, 30%)); }
-.rc-field input::-moz-range-track { height: 4px; border-radius: 4px; background: var(--bg3); }
-.rc-field input::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--gold); }
-.rc-field input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: var(--gold); border: 4px solid var(--bg2); box-shadow: 0 0 0 1px var(--gold); }
-.rc-field input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 4px solid var(--bg2); box-shadow: 0 0 0 1px var(--gold); }
-.rc-calc__out { display: grid; gap: 14px; padding: clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
-.rc-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px 16px; padding-bottom: 6px; }
-.rc-bar__l { font: 600 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rc-bar__v { font: 800 clamp(1.8rem, 3.2vw, 2.7rem)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.rc-bar__track { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 14px; background: var(--bg3); overflow: hidden; }
-.rc-bar__track i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); border-radius: 14px; background: rgba(239, 235, 228, .35); transition: width .8s var(--ease); }
-.rc-bar--gold .rc-bar__v { color: var(--gold); }
-.rc-bar--gold .rc-bar__track i { background: linear-gradient(90deg, #c99e57, var(--gold)); }
-.rc-calc__year { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 6px; padding-top: 18px; border-top: 1px dashed var(--line); font: 600 13px/1.4 var(--sans); color: var(--ink2); }
-.rc-calc__year b { font: 800 1.5rem/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
-.rc-calc__note { font-size: 13px; color: var(--muted); }
 
 /* ------------------------------------------------------------ pestañas */
 .rc-learn { padding: clamp(72px, 10vw, 136px) 0; }
@@ -264,7 +239,7 @@ html.pay-open .rc-sticky { translate: 0 110%; }
 
 /* ---------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
-  .rc-calc__grid, .rc-walter__grid, .rc-bonus__grid, .rc-quiz__grid { grid-template-columns: 1fr; }
+  .rc-walter__grid, .rc-bonus__grid, .rc-quiz__grid { grid-template-columns: 1fr; }
   .rc-tabs { grid-template-columns: 1fr; }
   .rc-tabs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rc-walter__pics { max-width: 520px; }

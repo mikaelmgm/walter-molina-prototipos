@@ -54,10 +54,10 @@
 }
 .vc__card:hover, .vc__card:focus-visible { border-color: var(--accent); translate: 0 -4px; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .9); }
 .vc__img { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; background: #1b1e21; }
-.vc__card--rico .vc__img img { object-fit: contain; }
+.vc__card--rico .vc__img img { object-position: 50% 94%; }
 .vc__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
 .vc__card:hover .vc__img img { scale: 1.035; }
-.vc__card--cons .vc__img img { object-position: 50% 30%; }
+.vc__card--cons .vc__img img { object-position: 50% 32%; }
 .vc__body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 22px 22px; }
 .vc__tag { font: 600 10.5px/1.3 var(--sans); letter-spacing: .17em; text-transform: uppercase; color: var(--accent-txt); }
 .vc__title { font: 400 clamp(1.45rem, 2.3vw, 1.85rem)/1.12 var(--serif); letter-spacing: -.01em; }

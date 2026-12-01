@@ -101,29 +101,6 @@
      Sin mostrar nada del método (eso queda para el curso): solo la promesa del doble. */
   var nf = function (n) { return Math.round(n).toLocaleString(FX.lang() === 'pt' ? 'pt-BR' : 'es-AR'); };
 
-  // tu cuenta: hoy vs. el doble
-  var rcIn = {};
-  [].forEach.call(document.querySelectorAll('[data-rc-in]'), function (el) { rcIn[el.getAttribute('data-rc-in')] = el; });
-  if (rcIn.clients && rcIn.ticket) {
-    var rcOut = {};
-    [].forEach.call(document.querySelectorAll('[data-rc-out]'), function (el) { rcOut[el.getAttribute('data-rc-out')] = el; });
-    var rcRun = function () {
-      var c = +rcIn.clients.value, t = +rcIn.ticket.value, now = c * t;
-      [rcIn.clients, rcIn.ticket].forEach(function (el) {
-        el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + '%');
-      });
-      rcOut.clients.textContent = nf(c);
-      rcOut.ticket.textContent = nf(t);
-      rcOut.now.textContent = nf(now);
-      rcOut.rico.textContent = nf(now * 2);
-      rcOut.year.textContent = '+ ' + nf(now * 12);
-    };
-    rcIn.clients.addEventListener('input', rcRun);
-    rcIn.ticket.addEventListener('input', rcRun);
-    document.addEventListener('langchange', rcRun);
-    rcRun();
-  }
-
   // pestañas de "lo que vas a aprender" (cambian solas hasta que el visitante toca una)
   var tabs = document.querySelector('[data-tabs]');
   if (tabs) {

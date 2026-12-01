@@ -24,7 +24,6 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.6-8 10-4.5-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 2.5h11v19h-11z"/><path d="M10.5 18.5h3"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5l-8 11h6l-1 8 8-11h-6z"/></symbol>
-  <symbol id="i-scissors" viewBox="0 0 24 24"><path d="M6 3.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM6 14.5a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"/><path d="M8.5 8l12 10M8.5 16l12-10"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 4.5h17v12h-10l-5 4v-4h-2z"/><path d="M8 9h8M8 12h5"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17z"/><path d="M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8z"/><path d="M17 6.6v.2"/></symbol>
 </svg>
@@ -94,43 +93,7 @@
       <span data-i18n="r_pain2">Terminás el día cansado.</span>
       <span data-i18n="r_pain3">Y la plata no alcanza.</span>
     </p>
-    <p class="rc-pain__turn" data-reveal data-i18n="r_pain_turn">El problema no es tu trabajo. Es que nadie te enseñó <b>dónde está el dinero</b>.</p>
-  </div>
-</section>
-
-<!-- ============================================================ TU CUENTA -->
-<section class="rc-calc" aria-labelledby="calc-t">
-  <div class="rc-wrap rc-calc__grid">
-    <header class="rc-calc__head">
-      <p class="rc-tag" data-reveal data-i18n="r_calc_tag">Hacé tu cuenta</p>
-      <h2 class="rc-h2" id="calc-t" data-reveal data-i18n="r_calc_title">Mismo sillón. Mismos clientes. <b>El doble.</b></h2>
-      <div class="rc-calc__in" data-reveal>
-        <label class="rc-field">
-          <span class="rc-field__l" data-i18n="r_calc_clients">Clientes por mes</span>
-          <output class="rc-field__v" data-rc-out="clients">120</output>
-          <input type="range" min="20" max="400" step="10" value="120" data-rc-in="clients">
-        </label>
-        <label class="rc-field">
-          <span class="rc-field__l" data-i18n="r_calc_ticket">Lo que te deja cada cliente hoy</span>
-          <output class="rc-field__v" data-rc-out="ticket">50</output>
-          <input type="range" min="5" max="300" step="5" value="50" data-rc-in="ticket">
-        </label>
-      </div>
-    </header>
-    <div class="rc-calc__out" data-reveal style="--d:.1s" aria-live="polite">
-      <div class="rc-bar">
-        <span class="rc-bar__l" data-i18n="r_calc_now">Hoy, por mes</span>
-        <b class="rc-bar__v" data-rc-out="now">6.000</b>
-        <i class="rc-bar__track"><i style="--p:.5"></i></i>
-      </div>
-      <div class="rc-bar rc-bar--gold">
-        <span class="rc-bar__l" data-i18n="r_calc_rico">Como barbero rico, por mes</span>
-        <b class="rc-bar__v" data-rc-out="rico">12.000</b>
-        <i class="rc-bar__track"><i style="--p:1"></i></i>
-      </div>
-      <p class="rc-calc__year"><span data-i18n="r_calc_year">En un año, de más</span><b data-rc-out="year">72.000</b></p>
-      <p class="rc-calc__note" data-i18n="r_calc_note">En tu moneda. Cómo llegar al doble, te lo enseño en el curso.</p>
-    </div>
+    <p class="rc-pain__turn" data-reveal data-i18n="r_pain_turn">El problema no es la falta de clientes. Es que te enfocás <b>solo en el corte y la barba</b>.</p>
   </div>
 </section>
 
@@ -173,7 +136,6 @@
     </div>
     <ul class="rc-chips" data-reveal>
       <li><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="r_f1">Clases cortas, desde el celular</span></li>
-      <li><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg><span data-i18n="r_f2">Entre un cliente y otro</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span data-i18n="r_f3">Lo que aprendés hoy, lo aplicás mañana</span></li>
     </ul>
   </div>

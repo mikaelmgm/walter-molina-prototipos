@@ -79,37 +79,157 @@
     document.addEventListener('langchange', showNow);
   }
 
-  /* ------------------------------------------------ barbero rico: la cuenta
-     La cuenta del Manual de Ventas con los mismos clientes: hoy (ticket medio), + un adicional por cliente
-     (20/56 del ticket), + un segundo adicional para 4 de cada 10, + productos para 35 de cada 100 (80/56).
-     Suma exactamente el doble. Los números van en la moneda de quien la usa, sin símbolo. */
-  var calc = document.querySelector('.calc');
-  if (calc) {
-    var inC = calc.querySelector('[data-calc="clients"]');
-    var inT = calc.querySelector('[data-calc="ticket"]');
-    var outs = {};
-    [].forEach.call(document.querySelectorAll('[data-calc-out]'), function (el) { outs[el.getAttribute('data-calc-out')] = el; });
-    var bars = {};
-    [].forEach.call(document.querySelectorAll('[data-calc-bar]'), function (el) { bars[el.getAttribute('data-calc-bar')] = el; });
-    var fmt = function (n) {
-      return Math.round(n).toLocaleString(FX.lang() === 'pt' ? 'pt-BR' : 'es-AR');
-    };
-    var run = function () {
-      var c = Math.max(1, +inC.value || 0);
-      var tk = Math.max(0, +inT.value || 0);
-      var base = c * tk;
-      var s = { s1: base, s2: base * 76 / 56, s3: base * 84 / 56, s4: base * 2 };
-      Object.keys(s).forEach(function (k) {
-        if (outs[k]) outs[k].textContent = fmt(s[k]);
-        if (bars[k]) bars[k].style.setProperty('--p', (s[k] / s.s4).toFixed(4));
+  /* ------------------------------------------------ barbero rico: interacciones
+     Sin mostrar nada del método (eso queda para el curso): solo la promesa del doble. */
+  var nf = function (n) { return Math.round(n).toLocaleString(FX.lang() === 'pt' ? 'pt-BR' : 'es-AR'); };
+
+  // tu cuenta: hoy vs. el doble
+  var rcIn = {};
+  [].forEach.call(document.querySelectorAll('[data-rc-in]'), function (el) { rcIn[el.getAttribute('data-rc-in')] = el; });
+  if (rcIn.clients && rcIn.ticket) {
+    var rcOut = {};
+    [].forEach.call(document.querySelectorAll('[data-rc-out]'), function (el) { rcOut[el.getAttribute('data-rc-out')] = el; });
+    var rcRun = function () {
+      var c = +rcIn.clients.value, t = +rcIn.ticket.value, now = c * t;
+      [rcIn.clients, rcIn.ticket].forEach(function (el) {
+        el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100).toFixed(1) + '%');
       });
-      if (outs.clients) outs.clients.textContent = fmt(c);
-      if (outs.year) outs.year.textContent = fmt(base * 12);
+      rcOut.clients.textContent = nf(c);
+      rcOut.ticket.textContent = nf(t);
+      rcOut.now.textContent = nf(now);
+      rcOut.rico.textContent = nf(now * 2);
+      rcOut.year.textContent = '+ ' + nf(now * 12);
     };
-    inC.addEventListener('input', run);
-    inT.addEventListener('input', run);
-    document.addEventListener('langchange', run);
-    run();
+    rcIn.clients.addEventListener('input', rcRun);
+    rcIn.ticket.addEventListener('input', rcRun);
+    document.addEventListener('langchange', rcRun);
+    rcRun();
+  }
+
+  // pestañas de "lo que vas a aprender" (cambian solas hasta que el visitante toca una)
+  var tabs = document.querySelector('[data-tabs]');
+  if (tabs) {
+    var tbtn = [].slice.call(tabs.querySelectorAll('[role="tab"]'));
+    var tcur = 0, tauto = null;
+    var tshow = function (i, focus) {
+      tcur = (i + tbtn.length) % tbtn.length;
+      tbtn.forEach(function (b, k) {
+        var on = k === tcur;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tbtn[tcur].focus();
+    };
+    var tstop = function () { if (tauto) { clearInterval(tauto); tauto = null; } };
+    tbtn.forEach(function (b, k) {
+      b.addEventListener('click', function () { tstop(); tshow(k); });
+      b.addEventListener('keydown', function (ev) {
+        var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
+        if (d) { ev.preventDefault(); tstop(); tshow(tcur + d, true); }
+      });
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !tauto && tauto !== false) tauto = setInterval(function () { tshow(tcur + 1); }, 5000);
+        else if (!en[0].isIntersecting && tauto) { clearInterval(tauto); tauto = null; }
+      }, { threshold: .4 }).observe(tabs);
+      tabs.addEventListener('pointerdown', function () { tstop(); tauto = false; });
+    }
+  }
+
+  // frases del dolor que se encienden al bajar
+  var lines = document.querySelector('[data-lines]');
+  if (lines) {
+    var ls = [].slice.call(lines.children);
+    FX.onScroll(function () {
+      var h = window.innerHeight;
+      ls.forEach(function (el) { el.classList.toggle('is-lit', el.getBoundingClientRect().top < h * .62); });
+    });
+  }
+
+  // franja corrida: el texto se repite para que el loop no corte
+  [].forEach.call(document.querySelectorAll('[data-marquee]'), function (el) {
+    var fill = function () {
+      var txt = el.textContent.replace(/\s+/g, ' ').trim();
+      el.innerHTML = '';
+      for (var i = 0; i < 8; i++) { var s = document.createElement('span'); s.textContent = txt; el.appendChild(s); }
+    };
+    fill();
+    document.addEventListener('langchange', function () { setTimeout(fill, 0); });
+  });
+
+  // contador R$ 360.000
+  [].forEach.call(document.querySelectorAll('[data-count-to]'), function (el) {
+    var to = +el.getAttribute('data-count-to');
+    if (reduce || !('IntersectionObserver' in window)) { el.textContent = nf(to); return; }
+    el.textContent = '0';
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = performance.now();
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 1600);
+        el.textContent = nf(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }, { threshold: .6 });
+    io.observe(el);
+    document.addEventListener('langchange', function () { if (el.textContent !== '0') el.textContent = nf(to); });
+  });
+
+  // el manual se inclina siguiendo el mouse
+  [].forEach.call(document.querySelectorAll('[data-tilt]'), function (box) {
+    var img = box.querySelector('img');
+    if (!img || reduce) return;
+    box.addEventListener('pointermove', function (ev) {
+      var r = box.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      img.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg');
+      img.style.setProperty('--rx', (-y * 14).toFixed(1) + 'deg');
+    });
+    box.addEventListener('pointerleave', function () { img.style.removeProperty('--ry'); img.style.removeProperty('--rx'); });
+  });
+
+  // ¿es para vos?
+  var quiz = document.querySelector('[data-quiz]');
+  if (quiz) {
+    var ans = {};
+    var qres = function () {
+      var r = 'wait';
+      if (ans.cut === '0') r = 'cut';
+      else if (ans.work === '0') r = 'work';
+      else if (ans.more === '0') r = 'more';
+      else if (ans.cut && ans.work && ans.more) r = 'yes';
+      [].forEach.call(quiz.querySelectorAll('[data-res]'), function (el) { el.hidden = el.getAttribute('data-res') !== r; });
+    };
+    [].forEach.call(quiz.querySelectorAll('[data-q]'), function (q) {
+      var bs = [].slice.call(q.querySelectorAll('button'));
+      bs.forEach(function (b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          bs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          ans[q.getAttribute('data-q')] = b.getAttribute('data-a');
+          qres();
+        });
+      });
+    });
+  }
+
+  // barra de compra: aparece después del hero y se esconde cuando ya hay un botón de compra a la vista
+  var sticky = document.querySelector('[data-sticky]');
+  if (sticky) {
+    var heroEl = document.querySelector('.rc-hero');
+    var ctas = [].slice.call(document.querySelectorAll('.rc-offer, .rc-last'));
+    FX.onScroll(function () {
+      var h = window.innerHeight;
+      var past = heroEl && heroEl.getBoundingClientRect().bottom < 0;
+      var near = ctas.some(function (el) { var r = el.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+      var on = past && !near;
+      sticky.classList.toggle('is-on', on);
+      sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+      sticky.querySelector('a').tabIndex = on ? 0 : -1;
+    });
   }
 
   /* ------------------------------------------------ barbero rico: Hotmart

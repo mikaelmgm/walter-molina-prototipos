@@ -60,7 +60,7 @@ function build(page, lang) {
 
   swap('<html ', '<html data-final ');
   swap('"../assets/', '"/assets/', true);
-  swap('href="style.css"', 'href="/v2/style.css"');
+  html = html.replace(/href="([a-z-]+\.css)"/g, 'href="/v2/$1"');
   swap('src="textos.js"', 'src="/v2/textos.js"');
   swap('src="app.js"', 'src="/v2/app.js"');
   // links entre páginas, siempre dentro del mismo idioma
@@ -91,7 +91,9 @@ for (const page of PAGES) {
   }
 }
 fs.mkdirSync(path.join(OUT, 'v2'), { recursive: true });
-for (const f of ['style.css', 'textos.js', 'app.js']) fs.copyFileSync(path.join(ROOT, 'v2', f), path.join(OUT, 'v2', f));
+for (const f of fs.readdirSync(path.join(ROOT, 'v2'))) {
+  if (/\.(css|js)$/.test(f)) fs.copyFileSync(path.join(ROOT, 'v2', f), path.join(OUT, 'v2', f));
+}
 fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 
 // Netlify: las direcciones viejas de los prototipos (los archivos que existen, como v2/style.css, no se tocan)

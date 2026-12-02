@@ -99,7 +99,136 @@
 .vc__links .ico { width: 17px; height: 17px; color: var(--accent); }
 .vc__foot { font-size: 12px; color: var(--muted); }
 
+/* piezas que sólo usa el celular */
+.vc__social, .vc__ico, .vc__go { display: none; }
+
+/*
+ * Celular: tarjeta de bio. Todo entra en la primera pantalla, sin scrollear: la foto con un anillo que gira,
+ * las redes en íconos chicos y los dos productos como botones en fila (miniatura · nombre · flecha).
+ */
 @media (max-width: 640px) {
-  .vc { justify-content: flex-start; padding-top: 64px; }
-  .vc__cards { grid-template-columns: 1fr; max-width: 420px; }
+  .pg-card { overflow-x: hidden; }
+  .pg-card::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 26% at 22% 24%, rgba(201, 138, 82, .26), transparent 70%),
+      radial-gradient(34% 24% at 82% 46%, rgba(176, 116, 63, .18), transparent 70%),
+      radial-gradient(44% 30% at 38% 82%, rgba(140, 84, 44, .22), transparent 70%);
+    filter: blur(14px);
+    animation: vc-drift 16s ease-in-out infinite alternate;
+  }
+  .vc { z-index: 1; justify-content: flex-start; gap: 26px; padding: max(48px, 6svh) 0 20px; }
+  .js .vc [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .vc__links { display: none; }
+
+  /* quién */
+  .vc__who { gap: 8px; margin-top: auto; }   /* con el margin-top:auto del pie, el bloque queda centrado en la pantalla */
+  .vc__ph {
+    position: relative;
+    isolation: isolate;
+    width: 112px;
+    margin-bottom: 12px;
+    overflow: visible;
+    outline: 0;
+    background: none;
+    animation: vc-pop .9s var(--ease) both;
+  }
+  .vc__ph img { border-radius: 50%; }
+  .vc__ph::before, .vc__ph::after { content: ""; position: absolute; inset: -7px; z-index: -1; border-radius: 50%; }
+  .vc__ph::before {
+    background: conic-gradient(from 0deg, transparent 0 18%, var(--accent) 42%, #f3d29a 52%, transparent 78% 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    animation: vc-spin 5s linear infinite;
+  }
+  .vc__ph::after { border: 1px solid rgba(201, 138, 82, .22); box-shadow: 0 0 40px rgba(201, 138, 82, .18); }
+  .vc__name { font-size: 2.35rem; animation: vc-up .8s .12s var(--ease) both; }
+  .vc__role { animation: vc-up .8s .22s var(--ease) both; }
+
+  /* redes: íconos chicos */
+  .vc__social { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+  .vc__social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(239, 230, 214, .03);
+    color: var(--ink);
+    animation: vc-pop .7s .38s var(--ease) both;
+  }
+  .vc__social a + a { animation-delay: .48s; }
+  .vc__social .ico { width: 20px; height: 20px; stroke-width: 1.4; }
+
+  /* productos: botones en fila */
+  .vc__cards { grid-template-columns: 1fr; max-width: 440px; gap: 12px; }
+  .vc__card {
+    position: relative;
+    overflow: hidden;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px 10px 10px;
+    text-align: left;
+    background: rgba(30, 23, 18, .78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: vc-up .8s .6s var(--ease) both;
+  }
+  .vc__card--cons { animation-delay: .72s; }
+  .vc__card--rico { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+  .vc__img, .vc__body .vc__btn { display: none; }
+  .vc__ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    background: linear-gradient(150deg, #2c1f16, #110b08);
+    border: 1px solid rgba(201, 138, 82, .35);
+  }
+  .vc__ico b {
+    font: 800 30px/1 var(--sans);
+    letter-spacing: -.04em;
+    color: transparent;
+    background: linear-gradient(180deg, #f3d29a, #c98a52);
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: vc-beat 2.8s 1.6s ease-in-out infinite;
+  }
+  .vc__ico img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; scale: 1.45; }
+  .vc__body { align-items: flex-start; gap: 3px; min-width: 0; padding: 0; }
+  .vc__tag { font-size: 9.5px; letter-spacing: .14em; }
+  .vc__title { font-size: 1.3rem; }
+  .vc__text { max-width: none; font-size: 13px; line-height: 1.35; }
+  .vc__go { display: block; width: 18px; color: var(--accent); animation: vc-nudge 2.4s 1.4s ease-in-out infinite; }
+  .vc__card--cons .vc__go { animation-delay: 1.6s; }
+  /* un brillo cruza el botón del curso cada tanto */
+  .vc__card--rico::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(243, 210, 154, .16) 50%, transparent 65%);
+    translate: -100% 0;
+    animation: vc-shine 5s 1.5s ease-in-out infinite;
+  }
+  .vc__foot { margin-top: auto; animation: vc-fade 1s .9s both; }
+}
+@keyframes vc-drift { 0% { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(5%, -4%, 0) rotate(10deg); } 100% { transform: translate3d(-4%, 5%, 0) rotate(-8deg); } }
+@keyframes vc-spin { to { transform: rotate(1turn); } }
+@keyframes vc-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes vc-up { from { opacity: 0; transform: translateY(20px); } }
+@keyframes vc-fade { from { opacity: 0; } }
+@keyframes vc-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 5px 0; } }
+@keyframes vc-beat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.1; } }
+@keyframes vc-shine { 0% { translate: -100% 0; } 35%, 100% { translate: 100% 0; } }
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .pg-card::before, .vc *, .vc *::before, .vc *::after { animation: none !important; }
 }

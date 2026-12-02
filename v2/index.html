@@ -19,6 +19,7 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 4.5h17v12h-10l-5 4v-4h-2z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-wapp" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 0 0-7.4 13L3.4 20.6l4.3-1.1A8.6 8.6 0 1 0 12 3.4z" stroke-linejoin="round"/><path d="M9.2 7.9c.4-.3.8-.2 1 .2l.7 1.6c.1.3 0 .6-.2.8l-.5.6c.5 1.1 1.4 2 2.6 2.6l.6-.5c.2-.2.5-.3.8-.2l1.6.7c.4.2.5.6.2 1-.6.7-1.5 1-2.4.7-2.2-.7-4-2.5-4.7-4.7-.3-.9 0-1.8.3-2.8z" stroke-linejoin="round"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17z"/><path d="M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8z"/><path d="M17 6.6v.2"/></symbol>
 </svg>
 
@@ -31,10 +32,15 @@
     <span class="vc__ph"><img src="../assets/img/walter-avatar.jpg" alt="Walter Molina" width="500" height="500" fetchpriority="high" data-focus="off"></span>
     <h1 class="vc__name">Walter <em>Molina</em></h1>
     <p class="vc__role" data-i18n="role_short">Barbero · Consultor visagista</p>
+    <nav class="vc__social" aria-label="WhatsApp · Instagram">
+      <a href="#" data-wa="soporte" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wapp"/></svg></a>
+      <a href="https://www.instagram.com/curso_barberovisagista/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a>
+    </nav>
   </header>
 
   <div class="vc__cards">
     <a class="vc__card vc__card--rico" href="barbero-rico.html" data-reveal style="--d:.1s">
+      <span class="vc__ico vc__ico--x2" aria-hidden="true"><b>x2</b></span>
       <span class="vc__img"><img src="../assets/img/barbero-rico-x2-es.jpg" alt="" data-i18n-attr="src:vc_rico_img" width="1400" height="1120" data-focus="off"></span>
       <span class="vc__body">
         <span class="vc__tag" data-i18n="vc_rico_tag">Curso online · para barberos</span>
@@ -42,9 +48,11 @@
         <span class="vc__text" data-i18n="vc_rico_text">Duplicá tu facturación con los mismos clientes.</span>
         <span class="vc__btn"><span data-i18n="in_rico_cta">Conocer el curso</span><i class="arr" aria-hidden="true"></i></span>
       </span>
+      <i class="vc__go arr" aria-hidden="true"></i>
     </a>
 
     <a class="vc__card vc__card--cons" href="consultoria.html" data-reveal style="--d:.2s">
+      <span class="vc__ico" aria-hidden="true"><img src="../assets/img/walter-boceto.jpg" alt="" width="346" height="570" loading="lazy" data-focus="off"></span>
       <span class="vc__img"><img src="../assets/img/walter-boceto.jpg" alt="" width="346" height="570" data-focus="off"></span>
       <span class="vc__body">
         <span class="vc__tag" data-i18n="vc_cons_tag">Consultoría online · 1 a 1</span>
@@ -52,6 +60,7 @@
         <span class="vc__text" data-i18n="vc_cons_text">Descubrí el corte y la barba que van con vos.</span>
         <span class="vc__btn"><span data-i18n="card1_cta">Conocer la consultoría</span><i class="arr" aria-hidden="true"></i></span>
       </span>
+      <i class="vc__go arr" aria-hidden="true"></i>
     </a>
   </div>
 

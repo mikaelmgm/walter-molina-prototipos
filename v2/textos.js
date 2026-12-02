@@ -110,7 +110,7 @@
     r_l3d: 'Sem vergonha e sem insistir: o cliente leva o que precisa.',
     r_l4: 'Como fazer os serviços adicionais dentro da barbearia.',
     r_l4d: 'Prática real, gravada na barbearia, com clientes de verdade.',
-    r_f1: '<b>12 aulas gravadas</b>, curtas, para assistir pelo celular', r_f3: 'O que aprende hoje, aplica amanhã',
+    r_f1: '<b>12 aulas gravadas</b>, para assistir pelo celular', r_f3: 'O que aprende hoje, aplica amanhã',
     r_walter_tag: 'Quem te ensina',
     r_count_l: 'Este é o método que me fez faturar mais de 360 mil reais em um ano.',
     r_walter_role: 'Barbeiro e consultor visagista',

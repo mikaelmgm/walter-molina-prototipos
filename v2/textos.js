@@ -81,6 +81,7 @@
     in_rico_cta: 'Conhecer o curso',
     vc_rico_tag: 'Curso online · para barbeiros',
     vc_rico_text: 'Dobre o seu faturamento com os mesmos clientes.',
+    vc_rico_img: '../assets/img/barbero-rico-x2-pt.jpg',
     vc_cons_tag: 'Consultoria online · 1 a 1',
     vc_cons_title: 'Consultoria de visagismo',
     vc_cons_text: 'Descubra o corte e a barba que combinam com você.',

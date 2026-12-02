@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Íconos del inicio · opciones</title>
+<!-- Opciones de dibujo para los botones del inicio (Barbero Rico y Consultoría). Render: Chrome headless, 1000x800. -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1000px;height:800px;padding:34px 36px;background:radial-gradient(50% 40% at 15% 10%,rgba(201,138,82,.2),transparent 70%),radial-gradient(45% 45% at 95% 80%,rgba(176,116,63,.16),transparent 70%),#16110d;color:#efe6d6;font-family:Manrope,sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+h2{font:700 12px/1 Manrope;letter-spacing:.2em;text-transform:uppercase;color:#d6a06b;margin-bottom:18px}
+.row{display:grid;grid-template-columns:34px 1fr;align-items:center;margin-bottom:16px}
+.n{font:300 32px/1 Newsreader,serif;color:#c98a52}
+.card{display:flex;align-items:center;gap:16px;padding:12px 20px 12px 12px;background:rgba(30,23,18,.78);border:1px solid rgba(239,230,214,.16)}
+.rico .card{border-color:rgba(201,138,82,.55)}
+.ico{flex:none;width:104px;height:104px;display:grid;place-items:center;background:linear-gradient(150deg,#2c1f16,#110b08);border:1px solid rgba(201,138,82,.35)}
+.ico svg{width:70px;height:70px;fill:none;stroke:#c98a52;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico .g{stroke:#f3d29a;stroke-width:1.6}
+.ico .gf{fill:#f3d29a;stroke:none}
+.ico .d{stroke-dasharray:1.6 1.9;stroke-width:1}
+.ico .bg{fill:#1a120d}
+.t{font:600 10px/1.3 Manrope;letter-spacing:.14em;text-transform:uppercase;color:#d6a06b}
+.h{font:400 23px/1.15 Newsreader,serif;margin:3px 0}
+.p{font-size:13px;line-height:1.35;color:#d8cab5}
+</style></head><body>
+<section class="rico"><h2>Barbero Rico</h2><div id="r"></div></section>
+<section class="cons"><h2>Consultoría de visagismo</h2><div id="c"></div></section>
+<script>
+var R = [
+  // 1 moneda con $
+  '<circle cx="16" cy="16" r="13"/><circle class="d" cx="16" cy="16" r="10.4"/><path class="g" d="M20 12.2c-.7-1.4-2.2-2.1-4-2.1-2.3 0-4 1.1-4 2.9 0 4 8.2 2 8.2 6 0 1.9-1.8 3-4.2 3-2 0-3.6-.8-4.3-2.3M16 7.8v16.4"/>',
+  // 2 monedas apiladas que suben
+  '<path d="M3 25.5v-3M11 25.5v-3M3 25.5a4 1.5 0 0 0 8 0"/><ellipse cx="7" cy="22.5" rx="4" ry="1.5"/><path d="M12.5 25.5v-8M20.5 25.5v-8M12.5 25.5a4 1.5 0 0 0 8 0M12.5 22.8a4 1.5 0 0 0 8 0M12.5 20.1a4 1.5 0 0 0 8 0"/><ellipse cx="16.5" cy="17.5" rx="4" ry="1.5"/><path d="M22 25.5v-13M30 25.5v-13M22 25.5a4 1.5 0 0 0 8 0M22 22.8a4 1.5 0 0 0 8 0M22 20.1a4 1.5 0 0 0 8 0M22 17.4a4 1.5 0 0 0 8 0M22 14.9a4 1.5 0 0 0 8 0"/><ellipse cx="26" cy="12.5" rx="4" ry="1.5"/><path class="g" d="M4 16.5L11.5 10l4 2.5L24 4.5M19.6 4.2l4.6.1-.1 4.6"/>',
+  // 3 tijera con moneda
+  '<circle cx="7" cy="20" r="3.4"/><circle cx="12.5" cy="26" r="3.4"/><path d="M10.300 19.200L26.500 13.300M13.200 22.700L18.600 4.500"/><circle class="g" cx="24.5" cy="22" r="5.6"/><path class="g" style="stroke-width:1.2" d="M26.4 20.2c-.4-.7-1.1-1-1.9-1-1.1 0-1.9.5-1.9 1.4 0 1.9 3.9.9 3.9 2.8 0 .9-.9 1.4-2 1.4-.9 0-1.7-.4-2-1.1M24.5 18.1v7.8"/>',
+  // 4 bolsa de dinero
+  '<path d="M12.4 9.5L9.8 4.6c2 .9 3.200-.6 4.600-.6s1.700 1 3.200 1 2.600-1.300 4.600-.4l-2.600 4.900"/><path d="M11.700 9.500h8.600"/><path d="M12.400 9.500C7.500 13 4.800 17.600 4.800 21.700c0 4.400 3.400 6.300 11.200 6.300s11.200-1.900 11.200-6.300c0-4.100-2.700-8.700-7.600-12.200"/><path class="g" d="M19 16.200c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .8-3 2.100 0 3 6.100 1.500 6.100 4.400 0 1.400-1.300 2.200-3.100 2.200-1.500 0-2.700-.6-3.200-1.700M16 13v12.100"/>',
+  // 5 corona
+  '<path class="g" d="M6.500 22.500L4 10.500l6.800 5L16 7l5.200 8.500 6.800-5-2.500 12z"/><path d="M6.500 26h19"/><circle class="gf" cx="4" cy="9" r="1.300"/><circle class="gf" cx="16" cy="5.300" r="1.500"/><circle class="gf" cx="28" cy="9" r="1.300"/><path d="M16 16.500l1.700 2-1.700 2-1.700-2z"/>'
+];
+var C = [
+  // 1 rostro con líneas de medida
+  '<path d="M8.500 12.500C8.500 7 11.500 4 16 4s7.500 3 7.500 8.500v4c0 5.500-3.600 11.500-7.500 11.500S8.500 22 8.500 16.500z"/><path class="g d" d="M16 1.500v29M4 11.500h24M4 18.500h24M6 24.500h20"/>',
+  // 2 retrato: pelo, bigote y barba
+  '<path d="M8.300 14.500c-1.300-.3-1.900.6-1.600 2.100.3 1.600 1.100 2.500 2.100 2.500M23.700 14.500c1.300-.3 1.900.6 1.600 2.100-.3 1.600-1.100 2.500-2.100 2.500"/><path d="M8.300 15.500c-.8-4 .1-6.600 1.900-8.200C12.500 5 18.500 3.200 22 6.200c2 1.600 2.400 5 1.700 9.300-.6-2.300-1.300-3.900-2.500-4.800-3.500 1-7.500.8-10.200-.5-1.500 1.200-2.200 2.900-2.700 5.300z"/><path d="M11.800 15.200h2.400M17.800 15.200h2.400M16 15.500v3"/><path class="g" d="M8.500 18c.3 6 3.500 10.500 7.500 10.500s7.200-4.500 7.500-10.500M11.800 21.500c1.200-1.700 2.900-1.900 4.200-.9 1.300-1 3-.8 4.200.9M14.500 24h3"/>',
+  // 3 lápiz dibujando un bigote
+  '<path d="M5 5.500h16.500M5 5.500v21.500h20V17"/><path class="g" d="M15 20.500c-1.200-1.700-3.200-1.800-4.300-.4-.7.900-1.700 1-2.700.5.700 2.600 5 3.300 7 .9 2 2.400 6.300 1.700 7-.9-1 .5-2 .4-2.700-.5-1.100-1.400-3.100-1.300-4.300.4z"/><path class="bg" d="M17 15.500l1-4L26.500 3l3 3L21 14.500z"/><path d="M24.500 5l3 3"/>',
+  // 4 espejo de mano
+  '<ellipse cx="16" cy="12" rx="9" ry="10"/><ellipse class="d" cx="16" cy="12" rx="6.800" ry="7.800"/><path d="M14.500 22v7.200c0 1.800 3 1.800 3 0V22"/><path class="g" d="M16 13.600c-.9-1.300-2.400-1.300-3.200-.3-.5.700-1.200.7-2 .4.6 1.900 3.700 2.400 5.200.7 1.500 1.700 4.600 1.200 5.200-.7-.8.3-1.500.3-2-.4-.8-1-2.300-1-3.200.3zM12.500 8.300l2-2M17 8.500l1.500-1.500"/>',
+  // 5 videollamada 1 a 1
+  '<rect x="3" y="5" width="26" height="18"/><path d="M11 28h10M16 23v5"/><path class="g" d="M12.800 11.200c0-2.200 1.200-3.400 3.200-3.400s3.200 1.200 3.200 3.400c0 2.400-1.400 4.300-3.200 4.300s-3.200-1.900-3.200-4.300zM9.500 23c.4-3.300 2.800-5 6.500-5s6.100 1.700 6.500 5"/><circle class="gf" cx="26" cy="8" r="1"/>'
+];
+function rows(list, id, tag, h, p) {
+  document.getElementById(id).innerHTML = list.map(function (s, i) {
+    return '<div class="row"><span class="n">' + (i + 1) + '</span><div class="card"><span class="ico"><svg viewBox="0 0 32 32">' + s + '</svg></span><div><p class="t">' + tag + '</p><p class="h">' + h + '</p><p class="p">' + p + '</p></div></div></div>';
+  }).join('');
+}
+rows(R, 'r', 'Curso online · para barberos', 'Barbero Rico', 'Duplicá tu facturación con los mismos clientes.');
+rows(C, 'c', 'Consultoría online · 1 a 1', 'Consultoría de visagismo', 'Descubrí el corte y la barba que van con vos.');
+</script></body></html>

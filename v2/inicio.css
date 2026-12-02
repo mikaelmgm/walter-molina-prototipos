@@ -79,6 +79,58 @@
 .vc__card--cons .vc__btn { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
 .vc__body .vc__btn { margin-top: 12px; }
 
+/* tercer producto: todavía no está listo (no es link), con la cuenta regresiva del lanzamiento */
+.vc__card--soon {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 26px 18px 18px;
+  text-align: left;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: rgba(30, 23, 18, .55);
+}
+.vc__card--soon:hover { translate: none; box-shadow: none; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.vc__card.vc__card--soon .vc__ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  color: var(--accent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(150deg, #2c1f16, #110b08);
+}
+.vc__ico--soon .ico { width: 30px; height: 30px; stroke-width: 1.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .vc__ico--soon .ico { animation: vc-flip 4s 1.2s var(--ease-io) infinite; }
+}
+.vc__card--soon .vc__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  align-items: center;
+  column-gap: 28px;
+  row-gap: 4px;
+  padding: 0;
+}
+.vc__card--soon .vc__body > :not(.vc__count) { grid-column: 1; }
+.vc__card--soon .vc__text { max-width: none; }
+.vc__card--soon .vc__count { grid-column: 2; grid-row: 1 / span 3; }
+.vc__count { display: flex; gap: 6px; }
+.vc__count > span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 48px;
+  padding: 8px 6px 6px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .28);
+}
+.vc__count b { display: block; font: 700 20px/1 var(--sans); font-variant-numeric: tabular-nums; color: #f3d29a; }
+.vc__count small { font: 600 8.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
 /* contacto */
 .vc__links { display: flex; justify-content: center; gap: 12px; }
 .vc__links a {
@@ -181,6 +233,7 @@
     animation: vc-up .8s .6s var(--ease) both;
   }
   .vc__card--cons { animation-delay: .72s; }
+  .vc__card--soon { animation-delay: .84s; }
   .vc__card--rico { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
   .vc__img, .vc__body .vc__btn { display: none; }
   .vc__ico {
@@ -203,6 +256,13 @@
     animation: vc-beat 2.8s 1.6s ease-in-out infinite;
   }
   .vc__ico img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; scale: 1.45; }
+  .vc__card.vc__card--soon { gap: 14px; padding: 10px 14px 10px 10px; }
+  .vc__card--soon .vc__body { display: flex; align-items: flex-start; }
+  .vc__card--soon .vc__text { display: none; }
+  .vc__count { margin-top: 5px; gap: 5px; }
+  .vc__count > span { min-width: 40px; padding: 6px 4px 5px; gap: 3px; }
+  .vc__count b { font-size: 16px; }
+  .vc__count small { font-size: 7.5px; letter-spacing: .12em; }
   .vc__body { align-items: flex-start; gap: 3px; min-width: 0; padding: 0; }
   .vc__tag { font-size: 9.5px; letter-spacing: .14em; }
   .vc__title { font-size: 1.3rem; }
@@ -221,6 +281,18 @@
   }
   .vc__foot { margin-top: auto; animation: vc-fade 1s .9s both; }
 }
+/* celulares chicos (pantalla baja): todo más compacto para que los tres entren sin scrollear */
+@media (max-width: 640px) and (max-height: 700px) {
+  .vc { gap: 16px; padding-top: 34px; }
+  .vc__ph { width: 90px; margin-bottom: 6px; }
+  .vc__name { font-size: 2rem; }
+  .vc__social { margin-top: 4px; }
+  .vc__social a { width: 38px; height: 38px; }
+  .vc__cards { gap: 10px; }
+  .vc__card { padding-block: 8px; }
+  .vc__ico, .vc__card.vc__card--soon .vc__ico { width: 62px; height: 62px; }
+  .vc__title { font-size: 1.2rem; }
+}
 @keyframes vc-drift { 0% { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(5%, -4%, 0) rotate(10deg); } 100% { transform: translate3d(-4%, 5%, 0) rotate(-8deg); } }
 @keyframes vc-spin { to { transform: rotate(1turn); } }
 @keyframes vc-pop { from { opacity: 0; transform: scale(.6); } }
@@ -228,6 +300,7 @@
 @keyframes vc-fade { from { opacity: 0; } }
 @keyframes vc-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 5px 0; } }
 @keyframes vc-beat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.1; } }
+@keyframes vc-flip { 0%, 72% { rotate: 0deg; } 90%, 100% { rotate: 180deg; } }
 @keyframes vc-shine { 0% { translate: -100% 0; } 35%, 100% { translate: 100% 0; } }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .pg-card::before, .vc *, .vc *::before, .vc *::after { animation: none !important; }

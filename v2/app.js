@@ -97,6 +97,31 @@
     document.addEventListener('langchange', showNow);
   }
 
+  /* ------------------------------------------- inicio: cuenta regresiva del curso en preparación
+     <span data-countdown="2027-02-01T10:00:00-03:00"> con <b data-cd="d|h|m|s"> adentro */
+  [].forEach.call(document.querySelectorAll('[data-countdown]'), function (box) {
+    var end = Date.parse(box.getAttribute('data-countdown'));
+    var cells = {};
+    ['d', 'h', 'm', 's'].forEach(function (k) { cells[k] = box.querySelector('[data-cd="' + k + '"]'); });
+    var timer = null;
+    var tick = function () {
+      var left = Math.max(0, end - Date.now()) || 0;
+      var t = Math.floor(left / 1000);
+      var v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+      Object.keys(v).forEach(function (k) {
+        var el = cells[k], txt = pad2(v[k]);
+        if (!el || el.textContent === txt) return;
+        el.textContent = txt;
+        if (k === 's' && !reduce && el.animate) {
+          el.animate([{ opacity: .3, transform: 'translateY(-5px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' });
+        }
+      });
+      if (!left && timer) { clearInterval(timer); timer = null; }
+    };
+    tick();
+    timer = setInterval(tick, 1000);
+  });
+
   /* ------------------------------------------------ barbero rico: interacciones
      Sin mostrar nada del método (eso queda para el curso): solo la promesa del doble. */
   var nf = function (n) { return Math.round(n).toLocaleString(FX.lang() === 'pt' ? 'pt-BR' : 'es-AR'); };

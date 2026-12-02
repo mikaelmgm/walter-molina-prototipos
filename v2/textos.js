@@ -88,7 +88,6 @@
     vc_soon_tag: 'Curso online · em preparação',
     vc_soon_title: 'Barbeiro Visagista',
     vc_soon_text: 'O curso de visagismo para barbeiros. Falta pouco.',
-    vc_soon_d: 'dias', vc_soon_h: 'h', vc_soon_s: 'seg',
 
     /* ---------------------------------------------- Barbero Rico (curso) */
     r_nav_learn: 'O curso', r_nav_walter: 'Quem ensina', r_nav_bonus: 'Bônus', r_nav_faq: 'Perguntas',

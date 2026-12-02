@@ -102,10 +102,13 @@
   border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
   background: linear-gradient(150deg, #2c1f16, #110b08);
 }
-.vc__ico--soon .ico { width: 30px; height: 30px; stroke-width: 1.2; }
-@media (prefers-reduced-motion: no-preference) {
-  .vc__ico--soon .ico { animation: vc-flip 4s 1.2s var(--ease-io) infinite; }
-}
+/* reloj que carga */
+.vc__clock { width: 40px; height: 40px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.vc__clock-face { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
+.vc__clock-arc { stroke: #f3d29a; stroke-width: 1.8; stroke-dasharray: 24 76; transform-origin: 16px 16px; rotate: -90deg; }
+.vc__clock-ticks { stroke-width: 1.1; opacity: .7; }
+.vc__clock-h, .vc__clock-m { transform-origin: 16px 16px; }
+.vc__clock-h { stroke-width: 1.9; }
 .vc__card--soon .vc__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -115,21 +118,24 @@
   row-gap: 4px;
   padding: 0;
 }
-.vc__card--soon .vc__body > :not(.vc__count) { grid-column: 1; }
+.vc__card--soon .vc__body > :not(.vc__load) { grid-column: 1; }
 .vc__card--soon .vc__text { max-width: none; }
-.vc__card--soon .vc__count { grid-column: 2; grid-row: 1 / span 3; }
-.vc__count { display: flex; gap: 6px; }
-.vc__count > span {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  min-width: 48px;
-  padding: 8px 6px 6px;
-  border: 1px solid var(--line);
-  background: rgba(0, 0, 0, .28);
+.vc__card--soon .vc__load { grid-column: 2; grid-row: 1 / span 3; width: 250px; }
+/* barra que carga sin terminar nunca + "Preparando..." */
+.vc__load { display: flex; align-items: center; gap: 12px; }
+.vc__load-bar { position: relative; flex: 1; min-width: 80px; height: 3px; overflow: hidden; background: rgba(239, 230, 214, .1); }
+.vc__load-bar i { position: absolute; inset: 0 auto 0 0; width: 42%; background: linear-gradient(90deg, transparent, var(--accent), #f3d29a); }
+.vc__load-l { flex: none; font: 600 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.vc__load-l b { font-weight: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .vc__clock-m { animation: vc-spin 2.4s linear infinite; }
+  .vc__clock-h { animation: vc-spin 28.8s linear infinite; }
+  .vc__clock-arc { animation: vc-spin 1.6s linear infinite; }
+  .vc__load-bar i { animation: vc-load 2.2s var(--ease-io) infinite; }
+  .vc__load-l b { animation: vc-dot 1.4s infinite; }
+  .vc__load-l b + b { animation-delay: .2s; }
+  .vc__load-l b + b + b { animation-delay: .4s; }
 }
-.vc__count b { display: block; font: 700 20px/1 var(--sans); font-variant-numeric: tabular-nums; color: #f3d29a; }
-.vc__count small { font: 600 8.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 
 /* contacto */
 .vc__links { display: flex; justify-content: center; gap: 12px; }
@@ -259,10 +265,8 @@
   .vc__card.vc__card--soon { gap: 14px; padding: 10px 14px 10px 10px; }
   .vc__card--soon .vc__body { display: flex; align-items: flex-start; }
   .vc__card--soon .vc__text { display: none; }
-  .vc__count { margin-top: 5px; gap: 5px; }
-  .vc__count > span { min-width: 40px; padding: 6px 4px 5px; gap: 3px; }
-  .vc__count b { font-size: 16px; }
-  .vc__count small { font-size: 7.5px; letter-spacing: .12em; }
+  .vc__card--soon .vc__load { width: 100%; margin-top: 10px; gap: 10px; }
+  .vc__load-l { font-size: 9px; letter-spacing: .14em; }
   .vc__body { align-items: flex-start; gap: 3px; min-width: 0; padding: 0; }
   .vc__tag { font-size: 9.5px; letter-spacing: .14em; }
   .vc__title { font-size: 1.3rem; }
@@ -300,7 +304,8 @@
 @keyframes vc-fade { from { opacity: 0; } }
 @keyframes vc-nudge { 0%, 55%, 100% { translate: 0 0; } 25% { translate: 5px 0; } }
 @keyframes vc-beat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.1; } }
-@keyframes vc-flip { 0%, 72% { rotate: 0deg; } 90%, 100% { rotate: 180deg; } }
+@keyframes vc-load { from { translate: -100% 0; } to { translate: 240% 0; } }
+@keyframes vc-dot { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
 @keyframes vc-shine { 0% { translate: -100% 0; } 35%, 100% { translate: 100% 0; } }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .pg-card::before, .vc *, .vc *::before, .vc *::after { animation: none !important; }
